@@ -65,10 +65,11 @@
   function parseRoute() {
     var parts = location.hash.replace(/^#/, '').split('/');
     var page = parts[0] || 'home';
-    if (['home', 'study', 'words', 'checkin', 'stats'].indexOf(page) < 0) page = 'home';
+    if (['home', 'study', 'review', 'words', 'checkin', 'stats'].indexOf(page) < 0) page = 'home';
     var dailyQueue = page === 'study' && !parts[1];
-    var queue = dailyStudyWords();
-    return { page: page, wordId: parts[1] || (queue[0] || words[0]).id, dailyQueue: dailyQueue };
+    var reviewMode = page === 'review';
+    var queue = reviewMode ? reviewWords() : dailyStudyWords();
+    return { page: page, wordId: parts[1] || (queue[0] || words[0] || {}).id, dailyQueue: dailyQueue, reviewMode: reviewMode };
   }
 
   function getWord(id) {
@@ -108,9 +109,13 @@
   }
 
   function dailyStudyWords() {
+    return words.filter(function (word) { return statusOf(word.id) === 'new'; });
+  }
+
+  function reviewWords() {
     var learning = words.filter(function (word) { return statusOf(word.id) === 'learning'; });
-    var fresh = words.filter(function (word) { return statusOf(word.id) === 'new'; });
-    return learning.concat(fresh);
+    var mastered = words.filter(function (word) { return statusOf(word.id) === 'mastered'; });
+    return learning.concat(mastered);
   }
 
   function statusLabel(status) {
@@ -169,6 +174,7 @@
     return {
       home: [copyValue('H08', '学习小屋'), '今天也慢慢前进'],
       study: ['单词学习', copyValue('T02', '在语境里认识一个词')],
+      review: ['开始复习', '重新遇见学习中的词与已掌握的词'],
       words: ['我的单词本', copyValue('T04', '把遇见的词慢慢收好')],
       checkin: ['每日打卡', copyValue('T07', '小小坚持，也值得庆祝')],
       stats: ['学习统计', copyValue('T09', '看看一路积累的痕迹')]
@@ -178,6 +184,7 @@
   var navItems = [
     ['home', 'home', '首页'],
     ['study', 'book', '开始学习'],
+    ['review', 'spark', '开始复习'],
     ['words', 'words', '我的单词本'],
     ['checkin', 'calendar', '每日打卡'],
     ['stats', 'chart', '学习统计']
@@ -188,7 +195,7 @@
       var route = item[0];
       return '<a class="nav-link ' + (active === route ? 'active' : '') + '" href="#' + route + '" aria-current="' + (active === route ? 'page' : 'false') + '">' +
         '<span class="nav-icon">' + icon(item[1], 19) + '</span><span>' + item[2] + '</span>' +
-        (route === 'study' ? '<span class="nav-flag">' + words.length + '</span>' : '') + '</a>';
+        (route === 'study' || route === 'review' ? '<span class="nav-flag">' + (route === 'study' ? dailyStudyWords().length : reviewWords().length) + '</span>' : '') + '</a>';
     }).join('');
   }
 
@@ -202,21 +209,6 @@
     '</div>';
   }
 
-  function paletteControl(variant) {
-    var palette = ['rose', 'gray', 'teal'].indexOf(state.palette) >= 0 ? state.palette : 'rose';
-    var options = [
-      ['rose', '暖粉'],
-      ['gray', '灰白'],
-      ['teal', '青绿']
-    ];
-    return '<div class="palette-control ' + (variant || '') + '" role="group" aria-label="护眼配色">' +
-      '<span class="palette-control-label">配色</span>' +
-      options.map(function (item) {
-        return '<button class="palette-swatch palette-' + item[0] + (palette === item[0] ? ' active' : '') + '" data-action="palette-set" data-palette="' + item[0] + '" aria-label="切换为' + item[1] + '主题" title="' + item[1] + '主题" aria-pressed="' + (palette === item[0]) + '"><span></span></button>';
-      }).join('') +
-    '</div>';
-  }
-
   function avatarContents() {
     return state.avatarData ? '<img src="' + esc(state.avatarData) + '" alt="" />' : copyHtml('U21', 'U');
   }
@@ -226,7 +218,7 @@
     var themeLabel = state.theme === 'dark' ? '切换日间模式' : '切换夜间模式';
     return '<div class="mobile-profile-wrap"><button class="mobile-profile-trigger" data-action="mobile-menu-toggle" aria-expanded="' + mobileMenuOpen + '" aria-controls="mobile-profile-menu"><span class="mobile-profile-avatar">' + avatarContents() + '</span><span class="mobile-profile-name">' + esc(userName) + '</span><span class="mobile-profile-chevron" aria-hidden="true">⌄</span></button>' +
       '<div class="mobile-profile-menu" id="mobile-profile-menu"' + (mobileMenuOpen ? '' : ' hidden') + '><div class="mobile-profile-editor"><button class="mobile-avatar-upload" data-action="choose-avatar" aria-label="上传头像"><span class="mobile-profile-avatar">' + avatarContents() + '</span><span>上传头像</span></button><label class="mobile-name-field">用户名<input id="mobile-user-name-input" type="text" maxlength="20" autocomplete="nickname" value="' + esc(userName) + '" /></label><button class="mobile-profile-save" data-action="mobile-profile-save">保存</button></div>' +
-      fontControl('mobile-menu-font-control') + paletteControl('mobile-menu-palette-control') +
+      fontControl('mobile-menu-font-control') +
       '<button class="mobile-theme-toggle" data-action="theme-toggle">' + icon(state.theme === 'dark' ? 'sun' : 'moon', 16) + ' ' + themeLabel + '</button></div></div>';
   }
 
@@ -254,7 +246,7 @@
         '<div class="sidebar-spacer"></div>' +
         '<div class="sidebar-note"><span class="note-flower">✿</span><p><strong>' + copyHtml('G03', '永远向上我不会堕落') + '<br />' + copyHtml('G02', "Too much pain I don't need more") + '</strong></p></div>' +
         '<div class="profile-row"><button class="profile-avatar" data-action="choose-avatar" aria-label="上传头像" title="上传头像">' + avatarContents() + '</button><button class="profile-button" data-action="settings"><span class="profile-copy"><strong>' + esc(state.userName || '默认用户') + '</strong><small>每日 ' + esc(state.goal || 5) + ' 个单词</small></span><span class="profile-more">···</span></button></div>' +
-        fontControl('desktop-font-control') + paletteControl('desktop-palette-control') +
+        fontControl('desktop-font-control') +
       '</aside>' +
       '<section class="main-area">' +
         '<header class="topbar"><div class="topbar-title"><span class="eyebrow">' + esc(dateLabel) + '</span><h1>' + esc(heading[0]) + '</h1></div>' +
@@ -282,26 +274,23 @@
   }
 
   function homePage() {
-    var count = todayCount();
-    var goal = Number(state.goal || 5);
     var status = state.companionState || 'default';
-    var nextWords = dailyStudyWords().slice(0, 3);
-    var recentIds = (state.recentWords || []).slice(0, 4);
-    if (!recentIds.length) recentIds = ['cling', 'strong', 'gentle'];
-    var recent = recentIds.map(function (id) { return getWord(id); });
-    var checked = getDay(todayKey).checkedIn;
+    var nextWords = dailyStudyWords().slice(0, 4);
+    var review = reviewWords();
+    var reviewPreview = review.slice(0, 4);
     var hello = new Date().getHours() < 12 ? copyValue('H09', '早上好') : copyValue('H10', '欢迎回来');
     var userName = String(state.userName || '默认用户').trim() || '默认用户';
     return '<div class="home-page">' +
       '<section class="welcome-banner"><div class="welcome-copy"><span class="eyebrow soft-eyebrow">' + icon('leaf', 15) + ' ' + copyHtml('H01', 'YOUR LITTLE ENGLISH GARDEN') + '</span><h2>' + esc(hello) + '，' + esc(userName) + '。<br /><em>' + copyHtml('H03', '今天也慢慢前进。') + '</em></h2><p>' + copyHtml('H04', '不必一下子学会所有，只要比昨天多认识一个词。') + '</p><div class="welcome-actions"><a class="button primary" href="#study">' + icon('book', 17) + ' 开始今天的学习 <span class="button-arrow">↗</span></a><span class="welcome-caption">A little progress goes a long way.</span></div></div>' +
       '<div class="welcome-art-wrap">' + companionArt('welcome-art', status) + '<span class="art-sparkle sparkle-one">✳</span><span class="art-sparkle sparkle-two">✧</span><div class="speech-note">' + copyHtml('H07', '一起读一页吧') + ' <span>♡</span></div></div><div class="banner-shape shape-a"></div><div class="banner-shape shape-b"></div></section>' +
-      '<div class="metric-grid">' + progressCard() +
-        '<section class="card goal-card hover-lift"><div class="card-topline"><span class="section-kicker">' + icon('check', 15) + ' 今日小目标</span><span class="tiny-pill">' + (count >= goal ? '已完成' : '进行中') + '</span></div><div class="goal-number"><strong>' + count + '</strong><span> / ' + goal + ' 个</span></div><div class="goal-steps">' + words.slice(0, goal).map(function (word, index) { return '<span class="' + (index < count ? 'filled' : '') + '">' + (index < count ? '✓' : String(index + 1).padStart(2, '0')) + '</span>'; }).join('') + '</div><p class="micro-copy">' + (checked ? '今天已经打卡，明天见～' : count >= goal ? copyHtml('P11', '目标完成，可以去打卡啦。') : copyHtml('P12', '一个词一个词地来，刚刚好。')) + '</p><a class="under-link" href="#checkin">查看打卡日历 ' + icon('arrow', 14) + '</a></section>' +
-        '<section class="card streak-card hover-lift"><div class="streak-orb">' + icon('flame', 23) + '</div><div class="section-kicker">连续学习</div><div class="streak-number">' + streakCount() + '<span>天</span></div><p>' + copyHtml(streakCount() ? 'P14' : 'P15', streakCount() ? '这份坚持，已经悄悄发光。' : '今天开始，种下第一颗种子。') + '</p><div class="streak-dots">' + streakDots() + '</div></section>' +
+      '<div class="home-study-row">' + progressCard() +
+        '<section class="card task-card"><div class="section-heading"><div><span class="eyebrow">A GENTLE PLAN</span><h2>今天的学习任务</h2><p>' + copyHtml('P18', '从新单词开始，慢慢积累。') + '</p></div><a class="under-link" href="#words">全部单词 ' + icon('arrow', 14) + '</a></div><div class="task-list">' + (nextWords.length ? nextWords.map(function (word, i) { return '<a class="task-row" href="#study/' + esc(word.id) + '"><span class="task-index">' + String(i + 1).padStart(2, '0') + '</span><span class="task-word"><strong>' + esc(word.word) + '</strong><small>' + esc(word.meaning.split('；')[0]) + '</small></span><span class="task-pos">' + esc(word.posZh) + '</span><span class="task-arrow">' + icon('arrow', 16) + '</span></a>'; }).join('') : '<div class="study-queue-empty"><strong>今天的新单词已学完</strong><small>学习中的词和已掌握的词可在复习区查看。</small></div>') + '</div><div class="home-study-actions"><a class="button primary" href="#study">' + icon('book', 16) + ' 开始学习</a><a class="button secondary" href="#review">' + icon('spark', 16) + ' 开始复习</a></div></section>' +
       '</div>' +
-      '<div class="home-lower"><section class="card task-card"><div class="section-heading"><div><span class="eyebrow">A GENTLE PLAN</span><h2>今天的学习任务</h2><p>' + copyHtml('P18', '选几个词，花一点点时间就好。') + '</p></div><a class="under-link" href="#words">全部单词 ' + icon('arrow', 14) + '</a></div><div class="task-list">' + (nextWords.length ? nextWords.map(function (word, i) { return '<a class="task-row" href="#study/' + word.id + '"><span class="task-index">' + String(i + 1).padStart(2, '0') + '</span><span class="task-word"><strong>' + word.word + '</strong><small>' + word.meaning.split('；')[0] + '</small></span><span class="task-pos">' + word.posZh + '</span><span class="task-arrow">' + icon('arrow', 16) + '</span></a>'; }).join('') : '<div class="study-queue-empty"><strong>单词已经全部掌握</strong><small>导入新单词后可以继续学习。</small></div>') + '</div><a class="button secondary full-button" href="#study">进入学习模式 ' + icon('arrow', 16) + '</a></section>' +
-      '<section class="card companion-card"><div class="companion-card-head"><div><span class="eyebrow">YOUR STUDY BUDDY</span><h2>' + copyHtml('C02', '小小陪伴') + '</h2></div><span class="live-tag"><i></i> ' + (status === 'resting' ? '休息中' : '在线') + '</span></div><div class="buddy-scene"><div class="buddy-art-holder">' + companionArt('buddy-art', status) + '</div><div class="buddy-speech"><span class="speech-dot">✿</span><p>' + (status === 'resting' ? copyHtml('C05', '我先眯一会儿，等你回来哦。') : status === 'celebrating' || status === 'streak' ? copyHtml('C06', '你已经进步一点点，我为你开心！') : status === 'studying' ? copyHtml('C04', '我们一起专心，慢慢读懂它。') : copyHtml('C03', '今天也陪你读一点，不用着急哦。')) + '</p></div></div><div class="buddy-controls"><button class="quiet-link" data-action="rest-toggle">' + (status === 'resting' ? icon('play', 15) + ' ' + copyHtml('C11', '叫醒伙伴') : icon('cup', 15) + ' ' + copyHtml('C10', '让她休息一下')) + '</button><span class="buddy-divider"></span><span class="buddy-caption">' + (status === 'resting' ? 'take a little rest' : copyHtml('C07', 'you’re doing lovely')) + '</span></div></section></div>' +
-      '<section class="recent-section"><div class="section-heading compact"><div><span class="eyebrow">A FEW WORDS TO KEEP</span><h2>最近遇见的词</h2></div><a class="under-link" href="#words">打开单词本 ' + icon('arrow', 14) + '</a></div><div class="recent-grid">' + recent.map(function (word, i) { return '<a class="recent-card hover-lift" href="#study/' + word.id + '"><span class="recent-mark recent-mark-' + (i + 1) + '">' + word.word.slice(0, 1) + '</span><span><strong>' + word.word + '</strong><small>' + word.meaning.split('；')[0] + '</small></span>' + icon('arrow', 15) + '</a>'; }).join('') + '</div></section>' +
+      '<div class="home-lower"><section class="card companion-card"><div class="companion-card-head"><div><span class="eyebrow">YOUR STUDY BUDDY</span><h2>' + copyHtml('C02', '小小陪伴') + '</h2></div><span class="live-tag"><i></i> ' + (status === 'resting' ? '休息中' : '在线') + '</span></div><div class="buddy-scene"><div class="buddy-art-holder">' + companionArt('buddy-art', status) + '</div><div class="buddy-speech"><span class="speech-dot">✿</span><p>' + (status === 'resting' ? copyHtml('C05', '我先眯一会儿，等你回来哦。') : status === 'celebrating' || status === 'streak' ? copyHtml('C06', '你已经进步一点点，我为你开心！') : status === 'studying' ? copyHtml('C04', '我们一起专心，慢慢读懂它。') : copyHtml('C03', '今天也陪你读一点，不用着急哦。')) + '</p></div></div><div class="buddy-controls"><button class="quiet-link" data-action="rest-toggle">' + (status === 'resting' ? icon('play', 15) + ' ' + copyHtml('C11', '叫醒伙伴') : icon('cup', 15) + ' ' + copyHtml('C10', '让她休息一下')) + '</button><span class="buddy-divider"></span><span class="buddy-caption">' + (status === 'resting' ? 'take a little rest' : copyHtml('C07', 'you’re doing lovely')) + '</span></div></section>' +
+        '<section class="card streak-card home-streak-card"><div class="streak-orb">' + icon('flame', 22) + '</div><div class="section-kicker">连续学习</div><div class="streak-number">' + streakCount() + '<span>天</span></div><p>' + copyHtml(streakCount() ? 'P14' : 'P15', streakCount() ? '这份坚持，已经悄悄发光。' : '今天开始，种下第一颗种子。') + '</p><div class="streak-dots">' + streakDots() + '</div><a class="streak-calendar-link" href="#checkin">查看打卡日历 ' + icon('arrow', 14) + '</a></section>' +
+        '<section class="card review-card"><div class="section-heading compact"><div><span class="eyebrow">REVISIT & REMEMBER</span><h2>温故知新</h2></div><span class="review-count">' + review.length + '</span></div>' +
+          (reviewPreview.length ? '<div class="review-grid">' + reviewPreview.map(function (word) { return '<a class="review-word" href="#review/' + esc(word.id) + '"><strong>' + esc(word.word) + '</strong><small>' + statusLabel(statusOf(word.id)) + '</small></a>'; }).join('') + '</div><a class="button secondary full-button review-cta" href="#review">还需巩固 · 开始复习 ' + icon('arrow', 15) + '</a>' : '<p class="review-empty">暂时还没有单词要复习。</p>') +
+          '</section></div>' +
     '</div>';
   }
 
@@ -326,20 +315,22 @@
     }).join('') + '</div>';
   }
 
-  function studyPage(wordId, dailyQueue) {
-    var queue = dailyStudyWords();
-    if (dailyQueue && !queue.length) return '<div class="study-page"><section class="card study-queue-empty"><strong>当前没有待学单词</strong><span>已掌握的单词不会进入每日学习队列。</span><a class="button secondary" href="#words">查看单词本</a></section></div>';
+  function studyPage(wordId, dailyQueue, reviewMode) {
+    var queue = reviewMode ? reviewWords() : dailyStudyWords();
+    if (reviewMode && !queue.length) return '<div class="study-page"><section class="card study-queue-empty"><strong>暂时还没有单词要复习。</strong><span>学习中的词和已掌握的词会出现在这里。</span><a class="button secondary" href="#study">开始学习新单词</a></section></div>';
+    if (dailyQueue && !queue.length) return '<div class="study-page"><section class="card study-queue-empty"><strong>当前没有待学单词</strong><span>学习中的词和已掌握的词可以在复习区查看。</span><a class="button secondary" href="#review">开始复习</a></section></div>';
     var word = getWord(wordId);
     var queueIndex = queue.findIndex(function (entry) { return entry.id === word.id; });
-    var sequenceLabel = queueIndex >= 0 ? String(queueIndex + 1).padStart(2, '0') : '复习';
+    var sequenceLabel = queueIndex >= 0 ? String(queueIndex + 1).padStart(2, '0') : '—';
     var sequenceTotal = queue.length || words.length;
     var previousWord = queue.length && queueIndex >= 0 ? queue[(queueIndex + queue.length - 1) % queue.length] : null;
     var nextWord = queue.length && queueIndex >= 0 ? queue[(queueIndex + 1) % queue.length] : null;
+    var routePrefix = reviewMode ? '#review/' : '#study/';
     var status = statusOf(word.id);
     var elapsed = currentElapsedMs();
     var todayDone = todayCount();
     return '<div class="study-page">' +
-      '<div class="study-topline"><div><span class="eyebrow">WORD ' + sequenceLabel + ' / ' + String(sequenceTotal).padStart(2, '0') + '</span><div class="study-breadcrumb"><a href="#home">首页</a><span>/</span><a href="#words">单词本</a><span>/</span><strong>' + word.word + '</strong></div></div><span class="status-badge status-' + status + '"><i></i>' + statusLabel(status) + '</span></div>' +
+      '<div class="study-topline"><div><span class="eyebrow">' + (reviewMode ? 'REVIEW ' : 'WORD ') + sequenceLabel + ' / ' + String(sequenceTotal).padStart(2, '0') + '</span><div class="study-breadcrumb"><a href="#home">首页</a><span>/</span><a href="' + (reviewMode ? '#review' : '#words') + '">' + (reviewMode ? '开始复习' : '单词本') + '</a><span>/</span><strong>' + word.word + '</strong></div></div><span class="status-badge status-' + status + '"><i></i>' + statusLabel(status) + '</span></div>' +
       '<div class="study-layout"><div class="study-main">' +
         '<section class="card word-hero"><div class="word-hero-bg"></div><div class="word-hero-copy"><span class="word-category">' + word.posZh + ' <i>·</i> ' + esc(word.pos) + '</span><div class="word-title-row"><h2>' + esc(word.word) + '</h2><button class="sound-button" data-action="speak" data-word="' + esc(word.word) + '" aria-label="播放 ' + esc(word.word) + ' 的发音">' + icon('sound', 20) + '<span>听发音</span></button></div><div class="pronunciation-row"><span>' + esc(word.phonetic) + '</span><span class="accent-chip">美式</span></div><p>' + esc(word.meaning) + '</p></div><span class="word-letter">' + word.word.slice(0, 1) + '</span><span class="word-hero-foot">LISTEN · FEEL · REMEMBER</span></section>' +
         '<section class="card meaning-panel"><div class="section-title-row"><span class="section-icon lavender">' + icon('spark', 17) + '</span><div><span class="eyebrow">THE PICTURE INSIDE</span><h3>' + copyHtml('W01', '这个词的画面') + '</h3></div></div><p class="meaning-copy">' + esc(word.image) + '</p><div class="meaning-caption"><span>' + copyHtml('L07', '记住画面，比死记定义更轻松。') + '</span><span>✧</span></div></section>' +
@@ -348,8 +339,8 @@
         '<details class="card fold-card"><summary><span class="section-icon yellow">' + icon('spark', 17) + '</span><span class="fold-heading"><small>NATURAL EXAMPLE</small><strong>' + copyHtml('W04', '自然例句') + '</strong></span><span class="fold-count">1 句</span>' + icon('chevron', 18) + '</summary><div class="fold-content example-box"><p>“' + esc(word.example) + '”</p><span>' + esc(word.exampleZh) + '</span><button class="mini-sound" data-action="speak" data-word="' + esc(word.example) + '" aria-label="播放例句">' + icon('sound', 16) + ' 听例句</button></div></details>' +
         '<details class="card fold-card"><summary><span class="section-icon rose">' + icon('spark', 17) + '</span><span class="fold-heading"><small>AN EXPRESSION TO KEEP</small><strong>' + copyHtml('W05', '习惯表达与语气') + '</strong></span><span class="fold-count">实用</span>' + icon('chevron', 18) + '</summary><div class="fold-content expression-box"><strong>' + esc(word.expression.phrase) + '</strong><p>' + esc(word.expression.meaning) + '</p><div class="expression-note">' + esc(word.expression.tone) + '</div></div></details>' +
         '<details class="card fold-card"><summary><span class="section-icon blue">' + icon('words', 17) + '</span><span class="fold-heading"><small>NUANCE MATTERS</small><strong>近义词辨析</strong></span><span class="fold-count">' + word.synonyms.length + ' 个</span>' + icon('chevron', 18) + '</summary><div class="fold-content synonym-grid">' + word.synonyms.map(function (item) { return '<div class="synonym-item"><strong>' + esc(item.word) + '</strong><span>' + esc(item.meaning) + '</span><p>' + esc(item.context) + '</p><small>' + esc(item.compare) + '</small></div>'; }).join('') + '</div></details>' +
-        '<div class="study-complete-card"><div><span class="eyebrow">ONE WORD AT A TIME</span><h3>' + copyHtml('T14', '这个词，今天先学到这里？') + '</h3><p>' + copyHtml('L18', '完成后会加入今日进度，之后也可以随时回来复习。') + '</p></div><div class="study-actions"><button class="button secondary" data-action="word-status" data-word-id="' + word.id + '" data-status="learning">' + icon('book', 16) + ' ' + copyHtml('W08', '继续学习') + '</button><button class="button primary" data-action="word-status" data-word-id="' + word.id + '" data-status="mastered">' + icon('check', 17) + ' 我掌握啦</button></div></div>' +
-        '<div class="word-pager">' + (previousWord ? '<a class="pager-button" href="#study/' + previousWord.id + '">← 上一个</a>' : '<span class="pager-button disabled">← 上一个</span>') + '<span>今日已学 ' + todayDone + ' / ' + esc(state.goal || 5) + ' 个</span>' + (nextWord ? '<a class="pager-button" href="#study/' + nextWord.id + '">下一个 →</a>' : '<span class="pager-button disabled">下一个 →</span>') + '</div>' +
+        '<div class="study-complete-card"><div><span class="eyebrow">ONE WORD AT A TIME</span><h3>' + copyHtml('T14', '这个词，今天先学到这里？') + '</h3><p>' + copyHtml('L18', '完成后会加入今日进度，之后也可以随时回来复习。') + '</p></div><div class="study-actions"><button class="button secondary" data-action="word-status" data-word-id="' + esc(word.id) + '" data-status="learning">' + icon('book', 16) + ' ' + (reviewMode ? '还需巩固' : copyHtml('W08', '还需学习')) + '</button><button class="button primary" data-action="word-status" data-word-id="' + esc(word.id) + '" data-status="mastered">' + icon('check', 17) + ' 我掌握啦</button></div></div>' +
+        '<div class="word-pager">' + (previousWord ? '<a class="pager-button" href="' + routePrefix + previousWord.id + '">← 上一个</a>' : '<span class="pager-button disabled">← 上一个</span>') + '<span>' + (reviewMode ? '复习 ' + (queueIndex + 1) + ' / ' + queue.length : '今日已学 ' + todayDone + ' / ' + esc(state.goal || 5) + ' 个') + '</span>' + (nextWord ? '<a class="pager-button" href="' + routePrefix + nextWord.id + '">下一个 →</a>' : '<span class="pager-button disabled">下一个 →</span>') + '</div>' +
       '</div>' +
       '<aside class="study-aside"><section class="card study-buddy-card"><div class="aside-title"><span class="eyebrow">STUDY TOGETHER</span><button class="quiet-icon" data-action="rest-toggle" title="切换休息状态">' + icon('cup', 16) + '</button></div><div class="study-buddy-art">' + companionArt('study-art', state.companionState || 'studying') + '</div><span class="buddy-name">' + copyHtml('C02', '小小陪伴') + ' <i>✿</i></span><p>' + ((state.companionState || 'studying') === 'resting' ? copyHtml('L23', '休息一下也很好，准备好再继续。') : copyHtml('C08', '慢慢读，理解比速度更重要。')) + '</p><div class="buddy-quote">“' + copyHtml('C09', 'Small steps count, too.') + '”</div></section>' +
         '<section class="card session-card"><div class="section-title-row"><span class="section-icon peach">' + icon('cup', 16) + '</span><div><span class="eyebrow">FOCUS SESSION</span><h3>专注计时</h3></div></div><div class="session-clock timer-text">' + elapsedText(elapsed) + '</div><p>' + copyHtml('L27', '记录你的真实学习时间') + '</p><button class="button ' + (state.sessionStartedAt ? 'secondary' : 'primary') + ' full-button" data-action="session-toggle">' + icon(state.sessionStartedAt ? 'pause' : 'play', 15) + (state.sessionStartedAt ? ' 暂停计时' : ' 开始计时') + '</button></section>' +
@@ -358,7 +349,9 @@
 
   function wordRow(word) {
     var status = statusOf(word.id);
-    return '<article class="word-row"><a href="#study/' + word.id + '" class="word-row-main"><span class="word-initial">' + word.word.slice(0, 1) + '</span><span class="word-row-copy"><strong>' + esc(word.word) + '</strong><small>' + esc(word.meaning) + '</small></span><span class="word-row-phonetic">' + esc(word.phonetic) + '</span></a><span class="status-badge status-' + status + '"><i></i>' + statusLabel(status) + '</span><a class="word-row-open" href="#study/' + word.id + '" aria-label="学习 ' + esc(word.word) + '">' + icon('arrow', 17) + '</a></article>';
+    var route = status === 'new' ? '#study/' : '#review/';
+    var actionLabel = status === 'new' ? '学习' : '复习';
+    return '<article class="word-row"><a href="' + route + esc(word.id) + '" class="word-row-main"><span class="word-initial">' + esc(word.word.slice(0, 1)) + '</span><span class="word-row-copy"><strong>' + esc(word.word) + '</strong><small>' + esc(word.meaning) + '</small></span><span class="word-row-phonetic">' + esc(word.phonetic) + '</span></a><span class="status-badge status-' + status + '"><i></i>' + statusLabel(status) + '</span><a class="word-row-open" href="' + route + esc(word.id) + '" aria-label="' + actionLabel + ' ' + esc(word.word) + '">' + icon('arrow', 17) + '</a></article>';
   }
 
   function filteredWords() {
@@ -579,15 +572,14 @@
   function render() {
     todayKey = dateKey(new Date());
     document.documentElement.setAttribute('data-theme', state.theme === 'dark' ? 'dark' : 'light');
-    var activePalette = ['rose', 'gray', 'teal'].indexOf(state.palette) >= 0 ? state.palette : 'rose';
-    document.documentElement.setAttribute('data-palette', activePalette);
     var themeColor = document.querySelector('meta[name="theme-color"]');
-    if (themeColor) themeColor.setAttribute('content', state.theme === 'dark' ? '#1c1c1c' : activePalette === 'gray' ? '#fafafa' : activePalette === 'teal' ? '#f4f7f5' : '#f7f1ed');
+    if (themeColor) themeColor.setAttribute('content', state.theme === 'dark' ? '#1c1c1c' : '#f7f1ed');
     document.documentElement.style.setProperty('--page-font-scale', Math.max(0.9, Math.min(1.2, Number(state.fontScale) || 1)));
     document.title = copyValue('U23', 'UTOPIA · 英语学习小屋');
     var route = parseRoute();
     var content = route.page === 'home' ? homePage() :
-      route.page === 'study' ? studyPage(route.wordId, route.dailyQueue) :
+      route.page === 'study' ? studyPage(route.wordId, route.dailyQueue, false) :
+      route.page === 'review' ? studyPage(route.wordId, false, true) :
       route.page === 'words' ? wordsPage() :
       route.page === 'checkin' ? checkinPage() : statsPage();
     app.innerHTML = renderShell(route.page, content);
@@ -670,14 +662,18 @@
 
   function markWord(wordId, status) {
     var word = getWord(wordId);
-    var queueBefore = status === 'mastered' ? dailyStudyWords() : [];
+    var currentRoute = parseRoute();
+    var reviewMode = currentRoute.reviewMode;
+    var queueBefore = reviewMode ? reviewWords() : dailyStudyWords();
     var oldIndex = queueBefore.findIndex(function (entry) { return entry.id === word.id; });
     if (!state.wordStates) state.wordStates = {};
     state.wordStates[word.id] = status;
     var nextWordId = null;
-    if (status === 'mastered') {
+    if (reviewMode && queueBefore.length) {
+      nextWordId = queueBefore[(Math.max(0, oldIndex) + 1) % queueBefore.length].id;
+    } else if (!reviewMode && (status === 'mastered' || status === 'learning')) {
       var queueAfter = dailyStudyWords();
-      if (queueAfter.length) nextWordId = queueAfter[(oldIndex >= 0 ? oldIndex : 0) % queueAfter.length].id;
+      if (queueAfter.length) nextWordId = queueAfter[(Math.max(0, oldIndex)) % queueAfter.length].id;
     }
     var record = getDay(todayKey, true);
     if (record.words.indexOf(word.id) < 0) record.words.push(word.id);
@@ -686,10 +682,14 @@
     if (record.words.length >= Number(state.goal || 5)) state.companionState = 'celebrating';
     else state.companionState = 'studying';
     persist();
-    if (status === 'mastered') {
-      location.hash = nextWordId ? '#study/' + nextWordId : '#study';
-      var destination = parseRoute();
-      if (destination.wordId === nextWordId || destination.dailyQueue) render();
+    if (reviewMode) {
+      var reviewDestination = nextWordId ? '#review/' + nextWordId : '#review';
+      if (location.hash === reviewDestination) render();
+      else location.hash = reviewDestination;
+    } else if (status === 'mastered' || status === 'learning') {
+      var studyDestination = nextWordId ? '#study/' + nextWordId : '#study';
+      if (location.hash === studyDestination) render();
+      else location.hash = studyDestination;
     } else {
       render();
     }
@@ -760,13 +760,6 @@
       state.theme = state.theme === 'dark' ? 'light' : 'dark';
       persist();
       render();
-    } else if (action === 'palette-set') {
-      var selectedPalette = target.getAttribute('data-palette');
-      if (['rose', 'gray', 'teal'].indexOf(selectedPalette) >= 0) {
-        state.palette = selectedPalette;
-        persist();
-        render();
-      }
     } else if (action === 'font-step') {
       state.fontScale = Math.max(0.9, Math.min(1.2, Math.round(((Number(state.fontScale) || 1) + Number(target.getAttribute('data-step'))) * 100) / 100));
       persist();
@@ -848,7 +841,7 @@
 
   window.addEventListener('hashchange', function () {
     var route = parseRoute();
-    if (route.page === 'study' && state.companionState !== 'resting' && state.companionState !== 'celebrating' && state.companionState !== 'streak') state.companionState = 'studying';
+    if ((route.page === 'study' || route.page === 'review') && state.companionState !== 'resting' && state.companionState !== 'celebrating' && state.companionState !== 'streak') state.companionState = 'studying';
     render();
   });
 
@@ -862,12 +855,11 @@
     if (typeof state.avatarData !== 'string') state.avatarData = '';
     if (typeof state.userName !== 'string' || !state.userName.trim()) state.userName = '默认用户';
     if (state.theme !== 'dark') state.theme = 'light';
-    if (['rose', 'gray', 'teal'].indexOf(state.palette) < 0) state.palette = 'rose';
     if (!state.fontScale) state.fontScale = 1;
     words = mergeWordCollections(state.customWords);
     if (!location.hash) history.replaceState(null, '', '#home');
     var route = parseRoute();
-    if (route.page === 'study' && state.companionState !== 'resting' && state.companionState !== 'celebrating' && state.companionState !== 'streak') state.companionState = 'studying';
+    if ((route.page === 'study' || route.page === 'review') && state.companionState !== 'resting' && state.companionState !== 'celebrating' && state.companionState !== 'streak') state.companionState = 'studying';
     render();
     startTimerTicker();
   });

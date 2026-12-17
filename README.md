@@ -17,7 +17,7 @@ If a browser is configured to block local-file storage, serve this folder with a
 - Daily check-in calendar, editable word goal, learning streak, and study statistics
 - Focus timer with recorded study time
 - Responsive desktop sidebar and mobile bottom navigation
-- Persistent day/night theme plus rose, gray-white, and blue-green palettes; right-panel text-size control; editable local username; and automatically cropped profile avatars
+- Persistent day/night theme (soft pink-white in daytime, grayscale at night); right-panel text-size control; editable local username; and automatically cropped profile avatars
 - JSON wordbook import with validation and IndexedDB persistence
 - Local IndexedDB persistence with a browser storage fallback
 
@@ -43,7 +43,7 @@ The app is dependency-free so it can run directly in this workspace. The brief p
 
 Character assets are separate transparent 1024 × 1280 PNG files. To replace a pose later, overwrite the matching filename under assets/characters; the app selects the file through one central companion component.
 
-To import vocabulary, open 我的单词本, choose 导入词典, and select a UTF-8 JSON file based on dictionary-template.json. The file has a short `说明` array and one complete `accomplish` record in the top-level `words` array. Night mode uses grayscale interface surfaces; gray-white and blue-green palettes recolor the interface surfaces and controls while keeping character artwork and uploaded photos in their original colors. The importer reads `words` (or a raw JSON array). The `image` field describes the word's native-language mental image and semantic focus beyond a direct Chinese gloss. Re-importing a word updates it; new words are added to the local wordbook.
+To import vocabulary, open 我的单词本, choose 导入词典, and select a UTF-8 JSON file based on dictionary-template.json. The file has a short `说明` array and one complete `accomplish` record in the top-level `words` array. Day mode uses the original soft pink-white interface; night mode uses grayscale interface surfaces while keeping character artwork and uploaded photos in their original colors. The importer reads `words` (or a raw JSON array). The `image` field describes the word's native-language mental image and semantic focus beyond a direct Chinese gloss. Re-importing a word updates it; new words are added to the local wordbook.
 
 ## Data and service extension points
 

@@ -30,7 +30,6 @@
       daily: {},
       customWords: [],
       theme: 'light',
-      palette: 'rose',
       fontScale: 1,
       avatarData: '',
       userName: '默认用户',

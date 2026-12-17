@@ -1,0 +1,70 @@
+{
+  "说明": [
+    "请使用 UTF-8 编码保存为 .json。导入器读取顶层的 words 数组；本模板中只放一个范例词 accomplish。",
+    "每条词目都要填写 word、phonetic、pos、posZh、meaning、image、collocations、dialogue、dialogueZh、example、exampleZh、expression、synonyms；id 可省略，省略时按 word 生成。",
+    "collocations 使用 [英文搭配, 中文说明] 数组，填写 3–5 组；dialogue 使用 [说话人, 英文台词] 数组，恰好两句；synonyms 填 1–3 项，每项包含 word、meaning、context、compare。expression 必须包含 phrase、meaning、tone。",
+    "image 是“本土意象”：写母语者理解该词时的核心画面、语义重心和语境，补充中文释义没有表达出的内涵。",
+    "JSON 不支持 // 注释；以上格式说明放在说明数组中，导入器只读取 words。"
+  ],
+  "words": [
+    {
+      "id": "accomplish",
+      "word": "accomplish",
+      "phonetic": "/əˈkɑːmplɪʃ/",
+      "pos": "verb",
+      "posZh": "动词",
+      "meaning": "完成；实现（目标或任务）",
+      "image": "accomplish 强调经过行动与投入，使一项预定目标最终成为既成事实。它常与目标、任务或使命搭配，着眼于目标的实现与成果的取得，而不只是流程上的结束。",
+      "collocations": [
+        [
+          "accomplish a goal",
+          "实现一个目标"
+        ],
+        [
+          "accomplish a task",
+          "完成一项任务"
+        ],
+        [
+          "accomplish a lot",
+          "完成很多事情"
+        ],
+        [
+          "feel accomplished",
+          "感到有成就感"
+        ]
+      ],
+      "dialogue": [
+        [
+          "Ava",
+          "Did you finish the presentation?"
+        ],
+        [
+          "Noah",
+          "Yes. I accomplished everything on my list."
+        ]
+      ],
+      "dialogueZh": "“你做完演示稿了吗？” “做完了，清单上的事都完成了。”",
+      "example": "We can accomplish more if we plan the work together.",
+      "exampleZh": "如果一起规划工作，我们能完成更多事情。",
+      "expression": {
+        "phrase": "go the extra mile",
+        "meaning": "字面是“多走一英里”，实际指为了把事情做好而多付出一点努力。",
+        "tone": "积极、鼓励；英美职场和日常英语中都常见。"
+      },
+      "synonyms": [
+        {
+          "word": "achieve",
+          "meaning": "取得；实现",
+          "context": "更强调达到成果、成就或目标。",
+          "compare": "achieve success（取得成功）"
+        },
+        {
+          "word": "complete",
+          "meaning": "完成；做完",
+          "context": "强调事情已经全部结束，不一定强调努力或成果。",
+          "compare": "complete a form（填完表格）"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f1ed" />
+    <meta name="description" content="A quiet, companionable space for learning English words." />
+    <title>UtopiaEnglearnin</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script defer src="./src/data.js"></script>
+    <script defer src="./src/services/dictionary.js"></script>
+    <script defer src="./src/db.js"></script>
+    <script defer src="./src/copy.js"></script>
+    <script defer src="./src/app.js"></script>
+  </head>
+  <body>
+    <div id="app" aria-live="polite">
+      <div class="boot-screen"><span class="boot-mark">U</span><span>正在整理你的学习空间…</span></div>
+    </div>
+    <div id="toast-root" aria-live="assertive" aria-atomic="true"></div>
+    <dialog id="settings-dialog" class="settings-dialog">
+      <form method="dialog" id="settings-form">
+        <div class="dialog-heading">
+          <div><span class="eyebrow">YOUR RHYTHM</span><h2>每日学习目标</h2></div>
+          <button class="icon-button quiet" value="cancel" aria-label="关闭设置" title="关闭">×</button>
+        </div>
+        <p class="muted">为自己设定一个轻松、可坚持的每日单词数。</p>
+        <label class="field-label" for="user-name-input">用户名</label>
+        <input class="user-name-input" id="user-name-input" type="text" maxlength="20" autocomplete="nickname" placeholder="默认用户" />
+        <div class="avatar-setting-row"><span class="avatar-setting-label">头像</span><span class="avatar-preview" id="avatar-preview">U</span><button class="button secondary avatar-upload-button" type="button" data-action="choose-avatar">上传头像</button></div>
+        <label class="field-label" for="goal-input">每日目标</label>
+        <div class="goal-input-wrap"><input id="goal-input" type="number" min="1" max="30" step="1" /><span>个单词 / 天</span></div>
+        <div class="dialog-actions"><button class="button secondary" value="cancel">稍后再说</button><button class="button primary" id="save-goal" value="default">保存目标 <span>↗</span></button></div>
+      </form>
+    </dialog>
+    <input id="avatar-file" type="file" accept="image/png,image/jpeg,image/webp" hidden />
+  </body>
+</html>

@@ -10,6 +10,7 @@
   var toastId = null;
   var currentAudio = null;
   var speechSequence = 0;
+  var mobileMenuOpen = false;
   var todayKey = dateKey(new Date());
 
   var iconPaths = {
@@ -220,6 +221,15 @@
     return state.avatarData ? '<img src="' + esc(state.avatarData) + '" alt="" />' : copyHtml('U21', 'U');
   }
 
+  function mobileProfileMenu() {
+    var userName = String(state.userName || '默认用户').trim() || '默认用户';
+    var themeLabel = state.theme === 'dark' ? '切换日间模式' : '切换夜间模式';
+    return '<div class="mobile-profile-wrap"><button class="mobile-profile-trigger" data-action="mobile-menu-toggle" aria-expanded="' + mobileMenuOpen + '" aria-controls="mobile-profile-menu"><span class="mobile-profile-avatar">' + avatarContents() + '</span><span class="mobile-profile-name">' + esc(userName) + '</span><span class="mobile-profile-chevron" aria-hidden="true">⌄</span></button>' +
+      '<div class="mobile-profile-menu" id="mobile-profile-menu"' + (mobileMenuOpen ? '' : ' hidden') + '><div class="mobile-profile-editor"><button class="mobile-avatar-upload" data-action="choose-avatar" aria-label="上传头像"><span class="mobile-profile-avatar">' + avatarContents() + '</span><span>上传头像</span></button><label class="mobile-name-field">用户名<input id="mobile-user-name-input" type="text" maxlength="20" autocomplete="nickname" value="' + esc(userName) + '" /></label><button class="mobile-profile-save" data-action="mobile-profile-save">保存</button></div>' +
+      fontControl('mobile-menu-font-control') + paletteControl('mobile-menu-palette-control') +
+      '<button class="mobile-theme-toggle" data-action="theme-toggle">' + icon(state.theme === 'dark' ? 'sun' : 'moon', 16) + ' ' + themeLabel + '</button></div></div>';
+  }
+
   function updateAvatarPreview() {
     var preview = document.getElementById('avatar-preview');
     if (preview) preview.innerHTML = avatarContents();
@@ -248,11 +258,11 @@
       '</aside>' +
       '<section class="main-area">' +
         '<header class="topbar"><div class="topbar-title"><span class="eyebrow">' + esc(dateLabel) + '</span><h1>' + esc(heading[0]) + '</h1></div>' +
-          '<div class="topbar-right"><span class="date-chip">' + icon('spark', 15) + ' ' + copyHtml('G01', '今日的第一个小目标') + '</span><button class="icon-button theme-button" data-action="theme-toggle" aria-label="' + (state.theme === 'dark' ? '切换日间模式' : '切换夜间模式') + '" title="' + (state.theme === 'dark' ? '切换日间模式' : '切换夜间模式') + '">' + icon(state.theme === 'dark' ? 'sun' : 'moon', 19) + '</button></div>' +
+          '<div class="topbar-right"><span class="date-chip">' + icon('spark', 15) + ' ' + copyHtml('G01', '今日的第一个小目标') + '</span><button class="icon-button theme-button" data-action="theme-toggle" aria-label="' + (state.theme === 'dark' ? '切换日间模式' : '切换夜间模式') + '" title="' + (state.theme === 'dark' ? '切换日间模式' : '切换夜间模式') + '">' + icon(state.theme === 'dark' ? 'sun' : 'moon', 19) + '</button>' + mobileProfileMenu() + '</div>' +
         '</header>' +
         '<main class="page-content page-enter">' + content + '</main>' +
       '</section>' +
-      '<nav class="mobile-nav" aria-label="底部导航">' + navigation(page, true) + '</nav>' + fontControl('mobile-font-control') + paletteControl('mobile-palette-control') +
+      '<nav class="mobile-nav" aria-label="底部导航">' + navigation(page, true) + '</nav>' +
       '<div class="floating-companion-status ' + statusText[0] + '"><span class="status-dot"></span>' + statusText[1] + '</div>' +
     '</div>';
   }
@@ -572,7 +582,7 @@
     var activePalette = ['rose', 'gray', 'teal'].indexOf(state.palette) >= 0 ? state.palette : 'rose';
     document.documentElement.setAttribute('data-palette', activePalette);
     var themeColor = document.querySelector('meta[name="theme-color"]');
-    if (themeColor) themeColor.setAttribute('content', state.theme === 'dark' ? '#1c1c1c' : activePalette === 'gray' ? '#edf0f2' : activePalette === 'teal' ? '#edf5f1' : '#f7f1ed');
+    if (themeColor) themeColor.setAttribute('content', state.theme === 'dark' ? '#1c1c1c' : activePalette === 'gray' ? '#fafafa' : activePalette === 'teal' ? '#f4f7f5' : '#f7f1ed');
     document.documentElement.style.setProperty('--page-font-scale', Math.max(0.9, Math.min(1.2, Number(state.fontScale) || 1)));
     document.title = copyValue('U23', 'UTOPIA · 英语学习小屋');
     var route = parseRoute();
@@ -716,9 +726,30 @@
 
   function clickHandler(event) {
     var target = event.target.closest('[data-action]');
-    if (!target) return;
+    if (!target) {
+      if (mobileMenuOpen && !event.target.closest('.mobile-profile-wrap')) {
+        mobileMenuOpen = false;
+        var profileMenu = document.getElementById('mobile-profile-menu');
+        var profileTrigger = document.querySelector('.mobile-profile-trigger');
+        if (profileMenu) profileMenu.hidden = true;
+        if (profileTrigger) profileTrigger.setAttribute('aria-expanded', 'false');
+      }
+      return;
+    }
     var action = target.getAttribute('data-action');
-    if (action === 'settings') {
+    if (action === 'mobile-menu-toggle') {
+      mobileMenuOpen = !mobileMenuOpen;
+      var mobileMenu = document.getElementById('mobile-profile-menu');
+      target.setAttribute('aria-expanded', String(mobileMenuOpen));
+      if (mobileMenu) mobileMenu.hidden = !mobileMenuOpen;
+    } else if (action === 'mobile-profile-save') {
+      var mobileNameInput = document.getElementById('mobile-user-name-input');
+      state.userName = mobileNameInput ? mobileNameInput.value.trim().slice(0, 20) || '默认用户' : '默认用户';
+      mobileMenuOpen = true;
+      persist();
+      render();
+      showToast('用户名已更新。', '✓');
+    } else if (action === 'settings') {
       var input = document.getElementById('goal-input');
       if (input) input.value = Number(state.goal || 5);
       var nameInput = document.getElementById('user-name-input');

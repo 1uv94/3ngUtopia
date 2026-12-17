@@ -287,26 +287,36 @@
         '<section class="card task-card"><div class="section-heading"><div><span class="eyebrow">A GENTLE PLAN</span><h2>今天的学习任务</h2><p>' + copyHtml('P18', '从新单词开始，慢慢积累。') + '</p></div><a class="under-link" href="#words">全部单词 ' + icon('arrow', 14) + '</a></div><div class="task-list">' + (nextWords.length ? nextWords.map(function (word, i) { return '<a class="task-row" href="#study/' + esc(word.id) + '"><span class="task-index">' + String(i + 1).padStart(2, '0') + '</span><span class="task-word"><strong>' + esc(word.word) + '</strong><small>' + esc(word.meaning.split('；')[0]) + '</small></span><span class="task-pos">' + esc(word.posZh) + '</span><span class="task-arrow">' + icon('arrow', 16) + '</span></a>'; }).join('') : '<div class="study-queue-empty"><strong>今天的新单词已学完</strong><small>学习中的词和已掌握的词可在复习区查看。</small></div>') + '</div><div class="home-study-actions"><a class="button primary" href="#study">' + icon('book', 16) + ' 开始学习</a><a class="button secondary" href="#review">' + icon('spark', 16) + ' 开始复习</a></div></section>' +
       '</div>' +
       '<div class="home-lower"><section class="card companion-card"><div class="companion-card-head"><div><span class="eyebrow">YOUR STUDY BUDDY</span><h2>' + copyHtml('C02', '小小陪伴') + '</h2></div><span class="live-tag"><i></i> ' + (status === 'resting' ? '休息中' : '在线') + '</span></div><div class="buddy-scene"><div class="buddy-art-holder">' + companionArt('buddy-art', status) + '</div><div class="buddy-speech"><span class="speech-dot">✿</span><p>' + (status === 'resting' ? copyHtml('C05', '我先眯一会儿，等你回来哦。') : status === 'celebrating' || status === 'streak' ? copyHtml('C06', '你已经进步一点点，我为你开心！') : status === 'studying' ? copyHtml('C04', '我们一起专心，慢慢读懂它。') : copyHtml('C03', '今天也陪你读一点，不用着急哦。')) + '</p></div></div><div class="buddy-controls"><button class="quiet-link" data-action="rest-toggle">' + (status === 'resting' ? icon('play', 15) + ' ' + copyHtml('C11', '叫醒伙伴') : icon('cup', 15) + ' ' + copyHtml('C10', '让她休息一下')) + '</button><span class="buddy-divider"></span><span class="buddy-caption">' + (status === 'resting' ? 'take a little rest' : copyHtml('C07', 'you’re doing lovely')) + '</span></div></section>' +
-        '<section class="card streak-card home-streak-card"><div class="streak-orb">' + icon('flame', 22) + '</div><div class="section-kicker">连续学习</div><div class="streak-number">' + streakCount() + '<span>天</span></div><p>' + copyHtml(streakCount() ? 'P14' : 'P15', streakCount() ? '这份坚持，已经悄悄发光。' : '今天开始，种下第一颗种子。') + '</p><div class="streak-dots">' + streakDots() + '</div><a class="streak-calendar-link" href="#checkin">查看打卡日历 ' + icon('arrow', 14) + '</a></section>' +
+        '<section class="card streak-card home-streak-card"><div class="streak-orb">' + icon('flame', 22) + '</div><div class="section-kicker">连续学习</div><div class="streak-number">' + streakCount() + '<span>天</span></div><p>' + copyHtml(streakCount() ? 'P14' : 'P15', streakCount() ? '这份坚持，已经悄悄发光。' : '今天开始，种下第一颗种子。') + '</p>' + streakMonthGrid() + '<a class="streak-calendar-link" href="#checkin">查看打卡日历 ' + icon('arrow', 14) + '</a></section>' +
         '<section class="card review-card"><div class="section-heading compact"><div><span class="eyebrow">REVISIT & REMEMBER</span><h2>温故知新</h2></div><span class="review-count">' + review.length + '</span></div>' +
           (reviewPreview.length ? '<div class="review-grid">' + reviewPreview.map(function (word) { return '<a class="review-word" href="#review/' + esc(word.id) + '"><strong>' + esc(word.word) + '</strong><small>' + statusLabel(statusOf(word.id)) + '</small></a>'; }).join('') + '</div><a class="button secondary full-button review-cta" href="#review">还需巩固 · 开始复习 ' + icon('arrow', 15) + '</a>' : '<p class="review-empty">暂时还没有单词要复习。</p>') +
           '</section></div>' +
     '</div>';
   }
 
-  function streakDots() {
+  function streakMonthGrid() {
+    var now = new Date();
+    var year = now.getFullYear();
+    var month = now.getMonth();
+    var first = new Date(year, month, 1);
+    var lastDay = new Date(year, month + 1, 0).getDate();
+    var start = (first.getDay() + 6) % 7;
     var labels = ['一', '二', '三', '四', '五', '六', '日'];
-    var today = new Date().getDay();
-    var indexToday = today === 0 ? 6 : today - 1;
-    var out = '';
-    for (var i = 0; i < 7; i++) {
-      var day = new Date();
-      day.setDate(day.getDate() - (indexToday - i));
+    var html = '<div class="streak-month-calendar"><div class="streak-month-label">' + monthLabel(now) + '</div><div class="streak-month-weekdays">' + labels.map(function (label) { return '<span>' + label + '</span>'; }).join('') + '</div><div class="streak-month-days">';
+    for (var blank = 0; blank < start; blank++) html += '<span class="streak-month-empty"></span>';
+    for (var dayNumber = 1; dayNumber <= lastDay; dayNumber++) {
+      var day = new Date(year, month, dayNumber);
       var key = dateKey(day);
+      var record = getDay(key);
       var done = completedDay(key);
-      out += '<span class="streak-day ' + (done ? 'done' : '') + ' ' + (i === indexToday ? 'today' : '') + '"><i>' + (done ? '✓' : '·') + '</i><small>' + labels[i] + '</small></span>';
+      var today = key === todayKey;
+      var future = day > new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate());
+      html += '<span class="streak-month-day ' + (done ? 'done' : '') + ' ' + (record.words.length && !done ? 'partial' : '') + ' ' + (today ? 'today' : '') + ' ' + (future ? 'future' : '') + '" title="' + key + '">' + dayNumber + '</span>';
     }
-    return out;
+    var cells = start + lastDay;
+    var paddedCells = Math.ceil(cells / 7) * 7;
+    for (var trailing = cells; trailing < paddedCells; trailing++) html += '<span class="streak-month-empty"></span>';
+    return html + '</div></div>';
   }
 
   function collocationMarkup(word) {

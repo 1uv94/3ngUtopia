@@ -176,8 +176,18 @@ button:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visibl
 .home-lower .buddy-speech { top: 10px; left: auto; right: 0; max-width: 51%; padding: 8px; }
 .home-lower .buddy-speech p { font-size: calc((9px) * var(--font-scale, 1)); }
 .home-lower .buddy-controls { gap: 6px; margin-top: auto; }
-.home-lower .home-streak-card { grid-column: auto; display: flex; flex-direction: column; }
-.home-lower .home-streak-card .streak-dots { position: static; gap: 4px; }
+.home-lower .home-streak-card { grid-column: auto; display: flex; flex-direction: column; min-height: 315px; }
+.streak-month-calendar { margin: 8px 0 5px; }
+.streak-month-label { margin-bottom: 5px; color: #a38a87; font-size: calc((10px) * var(--font-scale, 1)); font-weight: 600; }
+.streak-month-weekdays,.streak-month-days { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); justify-items: center; gap: 3px 2px; }
+.streak-month-weekdays { margin-bottom: 3px; }
+.streak-month-weekdays span { color: #ad9d99; font-size: calc((10px) * var(--font-scale, 1)); text-align: center; }
+.streak-month-day,.streak-month-empty { width: min(100%,32px); aspect-ratio: 1; }
+.streak-month-day { display: grid; place-items: center; border-radius: 8px; background: #faf5f3; color: #766668; font-size: calc((12px) * var(--font-scale, 1)); }
+.streak-month-day.done { color: #fff; background: #c1837e; }
+.streak-month-day.partial { color: #a56f70; background: #f9e9e4; }
+.streak-month-day.today { outline: 1px solid #cf9992; outline-offset: -1px; }
+.streak-month-day.future { color: #d4c9c6; background: transparent; }
 .streak-calendar-link { align-self: flex-end; display: inline-flex; align-items: center; gap: 5px; margin-top: auto; color: #ae7776; font-size: calc((10px) * var(--font-scale, 1)); font-weight: 600; }
 .review-card { display: flex; flex-direction: column; padding: 18px; }
 .review-count { min-width: 27px; height: 27px; display: grid; place-items: center; border-radius: 50%; background: #fbf2ef; color: #b4817d; font-size: calc((10px) * var(--font-scale, 1)); }
@@ -1145,3 +1155,12 @@ html[data-theme="dark"] .settings-dialog::backdrop { background: rgba(12,12,12,.
   :is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .mobile-name-field,
   :is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .mobile-avatar-upload { color: var(--ui-muted); }
 }
+
+html[data-theme="dark"] .streak-month-label,
+html[data-theme="dark"] .streak-month-weekdays span { color: #b7b7b7; }
+html[data-theme="dark"] .streak-month-day { color: #dedede; background: #363636; }
+html[data-theme="dark"] .streak-month-day.done { color: #fff; background: #777; }
+html[data-theme="dark"] .streak-month-day.partial { color: #ddd; background: #4a4a4a; }
+html[data-theme="dark"] .streak-month-day.today { outline-color: #aaa; }
+html[data-theme="dark"] .streak-month-day.future { color: #858585; background: transparent; }
+html[data-theme="dark"] .app-shell .streak-calendar-link { color: #c7c7c7; }

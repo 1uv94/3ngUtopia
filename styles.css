@@ -172,7 +172,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visibl
 .home-lower > .card { min-width: 0; min-height: 235px; }
 .home-lower .companion-card { display: flex; flex-direction: column; padding: 16px; }
 .home-lower .buddy-scene { flex: 1; min-height: 145px; }
-.home-lower .buddy-art-holder { left: 50%; bottom: -21px; width: 154px; height: 154px; margin-left: -77px; }
+.home-lower .buddy-art-holder { left: 50%; bottom: -21px; width: 220px; height: 220px; margin-left: -110px; }
 .home-lower .buddy-speech { top: 10px; left: auto; right: 0; max-width: 51%; padding: 8px; }
 .home-lower .buddy-speech p { font-size: calc((9px) * var(--font-scale, 1)); }
 .home-lower .buddy-controls { gap: 6px; margin-top: auto; }
@@ -219,7 +219,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visibl
 .live-tag i,.floating-companion-status .status-dot { width: 6px; height: 6px; border-radius: 50%; background: #8fc0a2; box-shadow: 0 0 0 3px rgba(143,192,162,.15); }
 .buddy-scene { min-height: 165px; position: relative; margin: 2px -4px 0; }
 .buddy-art-holder { position: absolute; left: -12px; bottom: -28px; width: 196px; height: 196px; overflow: hidden; }
-.buddy-art { position: absolute; inset: 0; width: 100%; height: 100%; object-position: center bottom; transform: translateY(-14px); }
+.buddy-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: center bottom; transform: translateY(-14px); }
 .buddy-speech { position: absolute; top: 25px; left: 184px; right: auto; display: flex; gap: 7px; max-width: min(150px,calc(100% - 198px)); padding: 11px 12px; border-radius: 14px 14px 4px 14px; background: rgba(255,255,255,.88); border: 1px solid #f2e4df; box-shadow: 0 5px 14px rgba(115,83,80,.05); }
 .speech-dot { color: #c98581; font-size: calc((12px) * var(--font-scale, 1)); }
 .buddy-speech p { margin: 0; color: #8d7777; font-size: calc((10px) * var(--font-scale, 1)); line-height: 1.7; }
@@ -667,7 +667,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visibl
   .task-word { min-width: 90px; }
   .companion-card { min-height: 240px; padding: 16px; }
   .buddy-scene { min-height: 154px; }
-  .buddy-art-holder { width: 166px; height: 166px; left: 50%; bottom: -24px; margin-left: -83px; }
+  .home-lower .buddy-art-holder { width: min(290px,76vw); height: min(290px,76vw); left: 50%; bottom: -24px; margin-left: 0; transform: translateX(-50%); }
   .buddy-art { object-fit: contain; transform: translateY(-10px); }
   .buddy-speech { left: auto; right: 4px; top: 7px; max-width: 43%; padding: 8px 9px; }
   .buddy-speech::after { content: ""; position: absolute; top: 14px; left: -4px; width: 8px; height: 8px; transform: rotate(45deg); border-left: 1px solid #f2e4df; border-bottom: 1px solid #f2e4df; background: #fff; }
@@ -1164,3 +1164,21 @@ html[data-theme="dark"] .streak-month-day.partial { color: #ddd; background: #4a
 html[data-theme="dark"] .streak-month-day.today { outline-color: #aaa; }
 html[data-theme="dark"] .streak-month-day.future { color: #858585; background: transparent; }
 html[data-theme="dark"] .app-shell .streak-calendar-link { color: #c7c7c7; }
+
+html[data-theme="light"][data-character="blue"] .calendar-day.is-done,
+html[data-theme="light"][data-character="blue"] .streak-month-day.done {
+  color: #fff;
+  background: #6f88ae;
+  box-shadow: 0 3px 7px rgba(76,101,139,.2);
+}
+html[data-theme="light"][data-character="blue"] .calendar-day.has-activity:not(.is-done),
+html[data-theme="light"][data-character="blue"] .streak-month-day.partial {
+  color: #5e779b;
+  background: #e5edf7;
+}
+html[data-theme="light"][data-character="blue"] .calendar-day.is-today:not(.is-done),
+html[data-theme="light"][data-character="blue"] .streak-month-day.today:not(.done) {
+  color: #587297;
+  outline-color: #7893ba;
+  background: #f7f9fd;
+}

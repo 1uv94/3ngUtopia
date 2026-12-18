@@ -3,6 +3,9 @@
   var words = window.UTOPIA_WORDS || [];
   var app = document.getElementById('app');
   var state = window.UtopiaDB.freshState();
+  var characterRole = Math.random() < 0.5 ? 'pink' : 'blue';
+  document.documentElement.setAttribute('data-character', characterRole);
+  if (characterRole === 'blue') document.documentElement.setAttribute('data-theme', 'light');
   var currentFilter = 'all';
   var currentQuery = '';
   var shownMonth = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
@@ -270,7 +273,9 @@
 
   function companionArt(sizeClass, status) {
     var characterState = ['default', 'studying', 'resting', 'celebrating', 'streak'].indexOf(status) >= 0 ? status : 'default';
-    return '<img class="companion-art ' + esc(sizeClass) + ' companion-' + characterState + '" src="./assets/characters/' + characterState + '.png" alt="' + copyHtml('U14', '黑发粉挑染的Q版学习伙伴') + '" />';
+    var imageState = characterRole === 'blue' ? 'blue-' + characterState : characterState;
+    var altText = characterRole === 'blue' ? '蓝发和服学习伙伴' : copyValue('U14', '黑发粉挑染的Q版学习伙伴');
+    return '<img class="companion-art ' + esc(sizeClass) + ' companion-' + characterState + '" src="./assets/characters/' + imageState + '.png" alt="' + esc(altText) + '" />';
   }
 
   function homePage() {
@@ -278,10 +283,11 @@
     var nextWords = dailyStudyWords().slice(0, 4);
     var review = reviewWords();
     var reviewPreview = review.slice(0, 4);
-    var hello = new Date().getHours() < 12 ? copyValue('H09', '早上好') : copyValue('H10', '欢迎回来');
+    var hello = '你好';
+    var greetingSubline = characterRole === 'blue' ? '=ᗜωᗜ=' : copyValue('H03', '^^');
     var userName = String(state.userName || '默认用户').trim() || '默认用户';
     return '<div class="home-page">' +
-      '<section class="welcome-banner"><div class="welcome-copy"><span class="eyebrow soft-eyebrow">' + icon('leaf', 15) + ' ' + copyHtml('H01', 'YOUR LITTLE ENGLISH GARDEN') + '</span><h2>' + esc(hello) + '，' + esc(userName) + '。<br /><em>' + copyHtml('H03', '今天也慢慢前进。') + '</em></h2><p>' + copyHtml('H04', '不必一下子学会所有，只要比昨天多认识一个词。') + '</p><div class="welcome-actions"><a class="button primary" href="#study">' + icon('book', 17) + ' 开始今天的学习 <span class="button-arrow">↗</span></a><span class="welcome-caption">A little progress goes a long way.</span></div></div>' +
+      '<section class="welcome-banner"><div class="welcome-copy"><span class="eyebrow soft-eyebrow">' + icon('leaf', 15) + ' ' + copyHtml('H01', 'YOUR LITTLE ENGLISH GARDEN') + '</span><h2>' + esc(hello) + '，' + esc(userName) + '。<br /><em>' + esc(greetingSubline) + '</em></h2><p>' + copyHtml('H04', '不必一下子学会所有，只要比昨天多认识一个词。') + '</p><div class="welcome-actions"><a class="button primary" href="#study">' + icon('book', 17) + ' 开始今天的学习 <span class="button-arrow">↗</span></a><span class="welcome-caption">A little progress goes a long way.</span></div></div>' +
       '<div class="welcome-art-wrap">' + companionArt('welcome-art', status) + '<span class="art-sparkle sparkle-one">✳</span><span class="art-sparkle sparkle-two">✧</span><div class="speech-note">' + copyHtml('H07', '一起读一页吧') + ' <span>♡</span></div></div><div class="banner-shape shape-a"></div><div class="banner-shape shape-b"></div></section>' +
       '<div class="home-study-row">' + progressCard() +
         '<section class="card task-card"><div class="section-heading"><div><span class="eyebrow">A GENTLE PLAN</span><h2>今天的学习任务</h2><p>' + copyHtml('P18', '从新单词开始，慢慢积累。') + '</p></div><a class="under-link" href="#words">全部单词 ' + icon('arrow', 14) + '</a></div><div class="task-list">' + (nextWords.length ? nextWords.map(function (word, i) { return '<a class="task-row" href="#study/' + esc(word.id) + '"><span class="task-index">' + String(i + 1).padStart(2, '0') + '</span><span class="task-word"><strong>' + esc(word.word) + '</strong><small>' + esc(word.meaning.split('；')[0]) + '</small></span><span class="task-pos">' + esc(word.posZh) + '</span><span class="task-arrow">' + icon('arrow', 16) + '</span></a>'; }).join('') : '<div class="study-queue-empty"><strong>今天的新单词已学完</strong><small>学习中的词和已掌握的词可在复习区查看。</small></div>') + '</div><div class="home-study-actions"><a class="button primary" href="#study">' + icon('book', 16) + ' 开始学习</a><a class="button secondary" href="#review">' + icon('spark', 16) + ' 开始复习</a></div></section>' +
@@ -581,9 +587,10 @@
 
   function render() {
     todayKey = dateKey(new Date());
+    document.documentElement.setAttribute('data-character', characterRole);
     document.documentElement.setAttribute('data-theme', state.theme === 'dark' ? 'dark' : 'light');
     var themeColor = document.querySelector('meta[name="theme-color"]');
-    if (themeColor) themeColor.setAttribute('content', state.theme === 'dark' ? '#1c1c1c' : '#f7f1ed');
+    if (themeColor) themeColor.setAttribute('content', state.theme === 'dark' ? '#1c1c1c' : characterRole === 'blue' ? '#f3f6fa' : '#f7f1ed');
     document.documentElement.style.setProperty('--page-font-scale', Math.max(0.9, Math.min(1.2, Number(state.fontScale) || 1)));
     document.title = copyValue('U23', 'UTOPIA · 英语学习小屋');
     var route = parseRoute();
@@ -857,6 +864,7 @@
 
   window.UtopiaDB.read().then(function (saved) {
     state = Object.assign(window.UtopiaDB.freshState(), saved || {});
+    if (characterRole === 'blue') state.theme = 'light';
     if (!state.goal || state.goal < 1) state.goal = 5;
     if (!state.wordStates) state.wordStates = {};
     if (!state.daily) state.daily = {};

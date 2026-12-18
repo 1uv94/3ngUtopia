@@ -968,192 +968,192 @@ html[data-theme="light"][data-palette="gray"] {
   --ui-accent-soft: #f4f4f4; --ui-track: #ededed; --ui-primary: linear-gradient(135deg,#aaaaaa,#929292);
   --ui-shadow: 0 8px 25px rgba(50,50,50,.07);
 }
-html[data-theme="light"][data-palette="teal"] {
-  --ui-canvas: #f4f7f5; --ui-surface: #fcfdfc; --ui-surface-alt: #f8faf8; --ui-feature: #f0f4f1;
-  --ui-border: #e3ebe5; --ui-text: #48534c; --ui-muted: #8d9991; --ui-accent: #91aa9d; --ui-accent-strong: #65796e;
-  --ui-accent-soft: #edf3ef; --ui-track: #e5ebe6; --ui-primary: linear-gradient(135deg,#a3b7ac,#8fa69a);
-  --ui-shadow: 0 8px 25px rgba(70,94,79,.035);
+html[data-theme="light"][data-character="blue"] {
+  --ui-canvas: #f3f6fa; --ui-surface: #fcfdff; --ui-surface-alt: #f7f9fc; --ui-feature: #eff3f8;
+  --ui-border: #e2e8f0; --ui-text: #465467; --ui-muted: #8996a8; --ui-accent: #9bb1d0; --ui-accent-strong: #6f87aa;
+  --ui-accent-soft: #edf2f8; --ui-track: #e6ebf2; --ui-primary: linear-gradient(135deg,#a2b7d4,#8ba5c7);
+  --ui-shadow: 0 8px 25px rgba(73,92,119,.04);
 }
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) body {
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) body {
   color: var(--ui-text); background: var(--ui-canvas);
 }
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .sidebar {
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .sidebar {
   color: var(--ui-text); background: var(--ui-surface); border-color: var(--ui-border);
 }
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .main-area { color: var(--ui-text); }
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .app-shell :where(*) { color: var(--ui-text); }
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .card,
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .recent-card,
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .wordbook-card {
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .main-area { color: var(--ui-text); }
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .app-shell :where(*) { color: var(--ui-text); }
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .card,
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .recent-card,
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .wordbook-card {
   color: var(--ui-text); background: var(--ui-surface) !important; border-color: var(--ui-border); box-shadow: var(--ui-shadow);
 }
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .welcome-banner,
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .streak-card,
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .companion-card,
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .study-buddy-card,
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .study-complete-card,
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .checkin-goal-card,
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .stats-note {
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .welcome-banner,
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .streak-card,
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .companion-card,
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .study-buddy-card,
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .study-complete-card,
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .checkin-goal-card,
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .stats-note {
   color: var(--ui-text); background: var(--ui-feature) !important; border-color: var(--ui-border);
 }
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .sidebar-note,
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .speech-note,
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .buddy-speech,
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .buddy-quote,
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .font-size-control,
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .palette-control,
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .mobile-nav,
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .mobile-font-control,
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .mobile-palette-control,
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .date-chip,
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .stats-date-chip,
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .icon-button,
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .quiet-icon,
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .live-tag,
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .tiny-pill {
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .sidebar-note,
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .speech-note,
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .buddy-speech,
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .buddy-quote,
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .font-size-control,
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .palette-control,
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .mobile-nav,
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .mobile-font-control,
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .mobile-palette-control,
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .date-chip,
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .stats-date-chip,
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .icon-button,
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .quiet-icon,
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .live-tag,
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .tiny-pill {
   background: var(--ui-surface-alt); border-color: var(--ui-border);
 }
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .collocation-item,
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .synonym-item,
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .example-box,
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .expression-box,
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .search-box,
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .goal-input-wrap,
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .avatar-setting-row,
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .user-name-input {
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .collocation-item,
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .synonym-item,
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .example-box,
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .expression-box,
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .search-box,
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .goal-input-wrap,
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .avatar-setting-row,
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .user-name-input {
   color: var(--ui-text); background: var(--ui-surface-alt); border-color: var(--ui-border);
 }
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .button.primary {
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .button.primary {
   color: #ffffff; background: var(--ui-primary); border-color: transparent;
 }
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .button.secondary,
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .sound-button,
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .mini-sound,
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .font-step {
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .button.secondary,
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .sound-button,
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .mini-sound,
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .font-step {
   color: var(--ui-accent-strong); background: var(--ui-accent-soft); border-color: var(--ui-border);
 }
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .button:disabled { color: var(--ui-muted); background: var(--ui-surface-alt); border-color: var(--ui-border); }
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .nav-link.active,
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .nav-link:hover,
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .filter-tab.active,
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .calendar-day.is-today:not(.is-done) {
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .button:disabled { color: var(--ui-muted); background: var(--ui-surface-alt); border-color: var(--ui-border); }
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .nav-link.active,
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .nav-link:hover,
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .filter-tab.active,
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .calendar-day.is-today:not(.is-done) {
   color: var(--ui-accent-strong); background: var(--ui-accent-soft);
 }
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .nav-link.active:before { background: var(--ui-accent); }
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .brand-mark { color: #ffffff; background: var(--ui-primary); }
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .eyebrow,
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .muted,
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .micro-copy,
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .font-control-label,
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .palette-control-label,
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .welcome-copy p,
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .page-intro p,
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .section-heading p,
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .progress-copy p,
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .buddy-caption,
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .task-word small,
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .word-row-copy small,
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .recent-card small,
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .stat-caption,
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .meaning-caption,
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .translation-line,
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .expression-note,
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .synonym-item small { color: var(--ui-muted); }
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .topbar,
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .wordbook-toolbar,
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .word-list-header,
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .word-row,
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .task-row,
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .detail-metrics > div,
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .calendar-legend,
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .chart-footnote { border-color: var(--ui-border); }
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .task-row:hover { background: var(--ui-surface-alt); }
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .progress-ring { background: conic-gradient(var(--ui-accent) var(--progress),var(--ui-track) var(--progress)); }
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .month-chart-ring { background: conic-gradient(var(--ui-accent) var(--month-progress),var(--ui-track) var(--month-progress)); }
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .ring-center,
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .month-chart-ring > div { background: var(--ui-surface); }
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .progress-track,
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .bar-track { background: var(--ui-track); }
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .bar-track i { background: var(--ui-accent); }
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .section-icon,
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .stat-icon,
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .word-initial,
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .recent-mark { color: var(--ui-accent-strong); background: var(--ui-accent-soft); }
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .settings-dialog {
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .nav-link.active:before { background: var(--ui-accent); }
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .brand-mark { color: #ffffff; background: var(--ui-primary); }
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .eyebrow,
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .muted,
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .micro-copy,
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .font-control-label,
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .palette-control-label,
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .welcome-copy p,
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .page-intro p,
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .section-heading p,
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .progress-copy p,
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .buddy-caption,
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .task-word small,
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .word-row-copy small,
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .recent-card small,
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .stat-caption,
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .meaning-caption,
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .translation-line,
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .expression-note,
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .synonym-item small { color: var(--ui-muted); }
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .topbar,
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .wordbook-toolbar,
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .word-list-header,
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .word-row,
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .task-row,
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .detail-metrics > div,
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .calendar-legend,
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .chart-footnote { border-color: var(--ui-border); }
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .task-row:hover { background: var(--ui-surface-alt); }
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .progress-ring { background: conic-gradient(var(--ui-accent) var(--progress),var(--ui-track) var(--progress)); }
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .month-chart-ring { background: conic-gradient(var(--ui-accent) var(--month-progress),var(--ui-track) var(--month-progress)); }
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .ring-center,
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .month-chart-ring > div { background: var(--ui-surface); }
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .progress-track,
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .bar-track { background: var(--ui-track); }
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .bar-track i { background: var(--ui-accent); }
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .section-icon,
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .stat-icon,
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .word-initial,
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .recent-mark { color: var(--ui-accent-strong); background: var(--ui-accent-soft); }
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .settings-dialog {
   color: var(--ui-text); background: var(--ui-surface); border-color: var(--ui-border); box-shadow: var(--ui-shadow);
 }
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .settings-dialog::backdrop { background: rgba(80,80,80,.22); backdrop-filter: blur(3px); }
-html[data-theme="light"][data-palette="teal"] .settings-dialog::backdrop { background: rgba(52,106,88,.2); }
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .status-learning,
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .status-mastered,
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .accent-chip,
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .filter-tab span { color: var(--ui-accent-strong); background: var(--ui-accent-soft); }
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .calendar-day.is-done,
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .goal-steps .done { color: #ffffff; background: var(--ui-accent); }
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .settings-dialog::backdrop { background: rgba(80,80,80,.22); backdrop-filter: blur(3px); }
+html[data-theme="light"][data-character="blue"] .settings-dialog::backdrop { background: rgba(73,105,148,.16); }
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .status-learning,
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .status-mastered,
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .accent-chip,
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .filter-tab span { color: var(--ui-accent-strong); background: var(--ui-accent-soft); }
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .calendar-day.is-done,
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .goal-steps .done { color: #ffffff; background: var(--ui-accent); }
 html[data-theme="dark"] .settings-dialog::backdrop { background: rgba(12,12,12,.48); }
 
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .floating-companion-status,
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .toast,
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .shelf-summary,
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .streak-pill {
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .floating-companion-status,
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .toast,
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .shelf-summary,
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .streak-pill {
   color: var(--ui-text); background: var(--ui-surface-alt); border-color: var(--ui-border);
 }
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .word-hero-bg { border-color: var(--ui-border); box-shadow: 0 0 0 25px color-mix(in srgb,var(--ui-surface) 35%,transparent),0 0 0 55px color-mix(in srgb,var(--ui-surface) 24%,transparent); }
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .shape-a,
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .shape-b,
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .streak-orb,
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .goal-steps span,
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .streak-day i,
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .dialogue-avatar,
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .stat-feature {
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .word-hero-bg { border-color: var(--ui-border); box-shadow: 0 0 0 25px color-mix(in srgb,var(--ui-surface) 35%,transparent),0 0 0 55px color-mix(in srgb,var(--ui-surface) 24%,transparent); }
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .shape-a,
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .shape-b,
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .streak-orb,
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .goal-steps span,
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .streak-day i,
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .dialogue-avatar,
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .stat-feature {
   color: var(--ui-accent-strong); background: var(--ui-accent-soft); border-color: var(--ui-border);
 }
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .goal-steps span.filled,
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .streak-day.done i,
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .legend-done,
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .legend-partial { color: #ffffff; background: var(--ui-accent); }
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .progress-track span,
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .streak-orb .icon,
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .status-badge i,
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .live-tag i,
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .floating-companion-status .status-dot,
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .stat-dot,
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .chart-footnote i { color: var(--ui-accent); background: var(--ui-accent); box-shadow: none; }
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .buddy-divider { background: var(--ui-border); }
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) 
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .goal-steps span.filled,
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .streak-day.done i,
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .legend-done,
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .legend-partial { color: #ffffff; background: var(--ui-accent); }
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .progress-track span,
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .streak-orb .icon,
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .status-badge i,
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .live-tag i,
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .floating-companion-status .status-dot,
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .stat-dot,
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .chart-footnote i { color: var(--ui-accent); background: var(--ui-accent); box-shadow: none; }
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .buddy-divider { background: var(--ui-border); }
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) 
 
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .nav-flag,
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .status-badge,
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .filter-tab:hover,
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .word-row:hover,
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .font-step:hover,
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .icon-button:hover {
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .nav-flag,
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .status-badge,
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .filter-tab:hover,
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .word-row:hover,
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .font-step:hover,
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .icon-button:hover {
   color: var(--ui-accent-strong); background: var(--ui-accent-soft); border-color: var(--ui-border);
 }
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .calendar-day.has-activity:not(.is-done) { color: var(--ui-accent-strong); background: var(--ui-accent-soft); }
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .expression-box { border-left-color: var(--ui-accent); }
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .calendar-day.has-activity:not(.is-done) { color: var(--ui-accent-strong); background: var(--ui-accent-soft); }
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .expression-box { border-left-color: var(--ui-accent); }
 
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .settings-dialog :where(*) { color: var(--ui-text); }
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .toast-icon { color: var(--ui-accent); }
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .review-word,
-:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .review-count { color: var(--ui-accent-strong); background: var(--ui-accent-soft); border-color: var(--ui-border); }
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .settings-dialog :where(*) { color: var(--ui-text); }
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .toast-icon { color: var(--ui-accent); }
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .review-word,
+:is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .review-count { color: var(--ui-accent-strong); background: var(--ui-accent-soft); border-color: var(--ui-border); }
 
 .study-queue-empty { display: grid; justify-items: start; gap: 9px; padding: 26px; color: var(--ink); }
 .study-queue-empty span,.study-queue-empty small { color: var(--muted); }
 .pager-button.disabled { opacity: .45; pointer-events: none; }
 
 @media (max-width: 900px) {
-  :is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .mobile-profile-trigger,
-  :is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .mobile-profile-menu {
+  :is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .mobile-profile-trigger,
+  :is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .mobile-profile-menu {
     color: var(--ui-text); background: var(--ui-surface); border-color: var(--ui-border);
   }
-  :is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .mobile-profile-save,
-  :is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .mobile-theme-toggle,
-  :is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .mobile-name-field input {
+  :is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .mobile-profile-save,
+  :is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .mobile-theme-toggle,
+  :is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .mobile-name-field input {
     color: var(--ui-accent-strong); background: var(--ui-surface-alt); border-color: var(--ui-border);
   }
-  :is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .mobile-name-field,
-  :is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-palette="teal"]) .mobile-avatar-upload { color: var(--ui-muted); }
+  :is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .mobile-name-field,
+  :is(html[data-theme="dark"],html[data-theme="light"][data-palette="gray"],html[data-theme="light"][data-character="blue"]) .mobile-avatar-upload { color: var(--ui-muted); }
 }
 
 html[data-theme="dark"] .streak-month-label,

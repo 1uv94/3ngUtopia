@@ -17,7 +17,7 @@ If a browser is configured to block local-file storage, serve this folder with a
 - Daily check-in calendar, editable word goal, learning streak, and study statistics
 - Focus timer with recorded study time
 - Responsive desktop sidebar and mobile bottom navigation
-- Persistent day/night theme (soft pink-white in daytime, grayscale at night); right-panel text-size control; editable local username; and automatically cropped profile avatars
+- Randomly selected companion on each site entry, with a soft blue daytime theme for the blue-haired character and the original pink-white theme for the pink-haired character; grayscale night mode; right-panel text-size control; editable local username; and automatically cropped profile avatars
 - JSON wordbook import with validation and IndexedDB persistence
 - Local IndexedDB persistence with a browser storage fallback
 
@@ -37,11 +37,16 @@ If a browser is configured to block local-file storage, serve this folder with a
 - assets/characters/resting.png – sleepy rest state
 - assets/characters/celebrating.png – completed-goal celebration
 - assets/characters/streak.png – streak celebration
+- assets/characters/blue-default.png – blue-haired companion reading
+- assets/characters/blue-studying.png – blue-haired companion studying
+- assets/characters/blue-resting.png – blue-haired companion resting
+- assets/characters/blue-celebrating.png – blue-haired companion celebrating
+- assets/characters/blue-streak.png – blue-haired companion streak celebration
 - assets/companion-reference.png – original visual reference sheet
 
 The app is dependency-free so it can run directly in this workspace. The brief prefers React, TypeScript, and Vite; those tools are not installed in the current environment, so this first implementation uses browser-native HTML, CSS, JavaScript, and IndexedDB. Its dictionary audio lookup is optional; when the service or network is unavailable, speech falls back to the browser voice and the bundled phonetic transcriptions remain available.
 
-Character assets are separate transparent 1024 × 1280 PNG files. To replace a pose later, overwrite the matching filename under assets/characters; the app selects the file through one central companion component.
+Each time the site is opened, it randomly chooses the original pink-accented companion or the blue-haired companion. The blue-haired companion uses the soft blue daytime interface, while the original companion keeps the pink-white interface; both use their own matching pose images. To replace a pose later, overwrite the matching filename under assets/characters; the app selects the file through one central companion component. Character artwork itself is not recolored by the theme.
 
 To import vocabulary, open 我的单词本, choose 导入词典, and select a UTF-8 JSON file based on dictionary-template.json. The file has a short `说明` array and one complete `accomplish` record in the top-level `words` array. Day mode uses the original soft pink-white interface; night mode uses grayscale interface surfaces while keeping character artwork and uploaded photos in their original colors. The importer reads `words` (or a raw JSON array). The `image` field describes the word's native-language mental image and semantic focus beyond a direct Chinese gloss. Re-importing a word updates it; new words are added to the local wordbook.
 
